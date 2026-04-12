@@ -1,606 +1,351 @@
-# 🛡️ Content Security Policy Nâng Cao - SuLi Coffee Web
+# S Coffee - Hệ Thống Quản Lý Quán Coffee
 
-## 1. Giới thiệu đề tài
+## 📋 Báo Cáo Môn Học HỆ THỐNG THÔNG TIN TÍCH HỢP
 
-**Đề tài:** Content Security Policy nâng cao – demo chặn inline JS, chỉ allow script hash/nonce
+### 👥 Thành Viên Nhóm
+- **22810310254** - Nguyễn Thị Hoài Sương
 
-**SuLi Coffee** là ứng dụng web quản lý và đặt đồ uống trực tuyến được xây dựng với mục tiêu chính là **triển khai và demo các kỹ thuật bảo mật CSP nâng cao**.
+---
 
-### 🎯 Mục tiêu chính của đề tài:
+## 📝 Mô Tả Dự Án
 
-- **Chặn hoàn toàn inline JavaScript** không có nonce/hash
-- **Demo kỹ thuật nonce-based CSP** cho phép script động
-- **Demo kỹ thuật hash-based CSP** cho script tĩnh
-- **Triển khai CSP toàn hệ thống** (Backend + Frontend)
-- **Monitoring và báo cáo vi phạm CSP** real-time
-- **Clickjacking protection** với frame-ancestors directive
+**S Coffee** là hệ thống quản lý toàn diện cho quán cà phê, bao gồm:
+- ☕ Quản lý sản phẩm (cà phê, trà sữa, bánh, snack)
+- 📦 Quản lý đơn hàng (dine-in, delivery, online)
+- 👥 Quản lý khách hàng và tài khoản
+- 💳 Tích hợp Thanh toán trực tuyến (VNPay, COD, QR Code)
+- 📊 Dashboard và báo cáo
+- 🛡️ **Bảo mật Content Security Policy (CSP)** - Nội dung học tập chính
 
-### 📊 Kết quả đạt được:
+Hệ thống hỗ trợ **24 điểm bán** tại các thành phố (HCM, Hà Nội, Đà Nẵng, Cần Thơ) với tổng cộng **35 sản phẩm** và **5 chương trình khuyến mãi**.
 
-- ✅ **100% chặn inline script attacks**
-- ✅ **Zero XSS vulnerabilities** sau triển khai CSP
-- ✅ **Real-time violation monitoring** với dashboard
-- ✅ **Production-ready deployment** với security headers
-- ✅ **Compatible với modern browsers** (Chrome, Firefox, Safari, Edge)
+---
 
-## Tác giả
+## 🔧 Yêu Cầu Môi Trường
 
-| Họ và tên              | MSSV        |
-| ---------------------- | ----------- |
-| 💠 **Điêu Thúy Liên**  | 22810310267 |
-| 💠 **Phạm Đăng Khuê**  | 22810310270 |
-| 💠 **Nguyễn Đức Minh** | 22810310235 |
+### **Backend**
+- **Node.js**: v16.x hoặc cao hơn
+- **npm**: v8.x hoặc npm packages
+- **PostgreSQL**: Qua Supabase Cloud
+- **Redis**: Qua Upstash (tùy chọn cho session storage)
 
-## 2. Công nghệ sử dụng
+### **Frontend**
+- **Node.js**: v16.x hoặc cao hơn
+- **npm**: v8.x
 
-### 🖥️ Frontend
+### **External Services**
+- **Supabase**: PostgreSQL Database + Storage
+- **Render**: Backend deployment
+- **Vercel**: Frontend deployment
+- **GHN API**: Giao hàng nhanh (optional)
+- **VNPay API**: Thanh toán (optional)
+- **SendGrid**: Email service (optional)
+- **Google OAuth**: Đăng nhập xã hội (optional)
 
-- React.js
-- Redux (quản lý state)
-- CSS Modules
-- Axios (gọi API)
-- Socket.IO Client (real-time updates)
+---
 
-### ⚙️ Backend
+## 🚀 Cách Cài Đặt và Khởi Chạy
 
-- Node.js + Express.js
-- Sequelize ORM (PostgreSQL/Supabase)
-- JWT (xác thực người dùng)
-- Passport.js (OAuth Google)
-- Multer (upload hình ảnh)
-- Bcrypt (mã hóa mật khẩu)
-- Socket.IO (real-time communication)
-- Content Security Policy (CSP) - bảo mật
-- VNPay API (thanh toán)
-- Giao Hàng Nhanh API (shipping)
+### **A. CÁCH CHẠY LOCAL (Development)**
 
-### 🗄️ Database
+#### **1. Clone Repository**
+```bash
+git clone https://github.com/ThuyLinh2374/Coffee_S.git
+cd Suli_Coffee_Web
+```
 
-- PostgreSQL (Supabase Cloud)
-- Redis (session storage)
+#### **2. Cài Đặt Backend**
+```bash
+cd backend
 
-### 🔐 Bảo mật (Core Features)
+# Cài dependencies
+npm install
 
-#### 🛡️ Content Security Policy (CSP) - Tính năng chính
+# Tạo file .env (xem phần .env variables)
+# Điền DATABASE_URL, JWT_SECRET, v.v.
 
-- **Nonce-based CSP:** Cho phép script động với token ngẫu nhiên
-- **Hash-based CSP:** Whitelist script tĩnh bằng SHA-256/384/512
-- **Strict CSP directives:** script-src, style-src, default-src
-- **Real-time violation reporting:** Monitor attacks và log violations
-- **CSP Level 3 features:** strict-dynamic, unsafe-hashes support
+# Khởi động server
+npm start
+# Server chạy tại: http://localhost:5000
+```
 
-#### 🔒 Advanced Security Features
+#### **3. Cài Đặt Frontend** (Terminal khác)
+```bash
+cd frontend
 
-- **Clickjacking Protection:** frame-ancestors 'none'
-- **XSS Prevention:** Comprehensive input sanitization
-- **CORS Configuration:** Secure cross-origin requests
-- **Rate Limiting:** DDoS protection với express-rate-limit
-- **Security Headers:** Helmet.js middleware stack
-- **CSRF Protection:** Token-based request validation
+# Cài dependencies
+npm install
 
-## 3. Cấu trúc thư mục
+# Khởi động app React
+npm start
+# App chạy tại: http://localhost:3000
+```
 
-### 📁 Backend - CSP Implementation
+#### **4. File .env Configuration (Backend)**
+```dotenv
+# Database
+DATABASE_URL=postgresql://postgres:PASSWORD@sgdxfykglufwwplotttk.supabase.co:5432/postgres
+DB_HOST=sgdxfykglufwwplotttk.supabase.co
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=your_supabase_password
+DB_NAME=postgres
+DB_SSL=true
 
+# JWT Secret
+JWT_SECRET=your-secret-key-32-chars-minimum
+
+# Server
+PORT=5000
+NODE_ENV=development
+FRONTEND_URL=http://localhost:3000
+
+# Optional - Google OAuth
+GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_CLIENT_SECRET=your-google-secret
+```
+
+---
+
+### **B. CÁCH DEPLOY (Production)**
+
+#### **Backend - Render**
+1. Vào https://render.com
+2. Create Web Service
+3. Connect repo: `ThuyLinh2374/Coffee_S`
+4. Cấu hình:
+   - Name: `Coffee-S-backend`
+   - Build: `cd backend && npm install`
+   - Start: `cd backend && npm start`
+   - Region: Singapore
+5. Add Environment Variables (tương tự .env ở trên)
+6. Deploy
+
+**URL Backend**: https://coffee-s-backend.onrender.com
+
+#### **Frontend - Vercel**
+1. Vào https://vercel.com
+2. Import project: `ThuyLinh2374/Coffee_S`
+3. Cấu hình:
+   - Project Name: `s`
+   - Root Directory: `./frontend`
+   - Framework: Create React App
+4. Add Environment Variables:
+   ```
+   REACT_APP_API_URL=https://coffee-s-backend.onrender.com
+   REACT_APP_ENV=production
+   ```
+5. Deploy
+
+**URL Frontend**: https://s.vercel.app
+
+---
+
+## 🔐 Tài Khoản Đăng Nhập Mặc Định
+
+| Role | Username | Password | Email |
+|------|----------|----------|-------|
+| **Admin** | `admin` | `1` | hoaisuong2874@gmail.com |
+| **User** | `user1` | `1` | suong@gmail.com |
+| **User** | `hsuong28` | `Nths@280704` | example2@gmail.com |
+
+### Cấp Quyền
+- **admin**: Truy cập toàn bộ Dashboard, quản lý sản phẩm, đơn hàng, khách hàng
+- **user**: Khách hàng, có thể xem sản phẩm, đặt hàng, thanh toán
+
+---
+
+## 📂 Cấu Trúc Thư Mục và Mô Tả Chức Năng
+
+### **Backend Structure** (`/backend`)
 ```
 backend/
-├── 📂 config/
-│   ├── db.js                    # Database configuration
-│   ├── middleware.js            # Security middleware setup
-│   └── sequelize.js            # Sequelize ORM config
-├── 📂 controllers/
-│   ├── 📂 admin/               # Admin business logic
-│   └── 📂 user/                # User business logic
-├── 📂 models/                  # Sequelize models
-├── 📂 routes/                  # API endpoints
-├── 📂 public/
-│   ├── 🛡️ csp_test.html        # CSP Demo Page (Chính)
-│   ├── 🛡️ analyze.html         # CSP Analytics Dashboard
-│   ├── 🛡️ report_log.html      # Violation Reports
-│   └── 🛡️ blocked.html         # Demo Blocked Content
-├── 📂 logs/
-│   ├── violations.json         # CSP violation logs
-│   └── passes.json            # CSP success logs
-├── 🛡️ cspMiddleware.js         # CSP Headers & Nonce Generation
-├── 🛡️ clickjackingMiddleware.js # Anti-Clickjacking
-├── 🛡️ securityHeaders.js       # Security Headers Stack
-└── server.js                   # Main server với CSP integration
+├── config/
+│   ├── db.js                 # PostgreSQL connection (pg)
+│   ├── sequelize.js          # Sequelize ORM configuration
+│   └── middlewareSetup.js    # CORS, CSP, authentication setup
+├── controllers/
+│   ├── admin/
+│   │   ├── categoryController.js    # Quản lý danh mục
+│   │   ├── foodController.js        # Quản lý sản phẩm
+│   │   └── home.js                  # Dashboard admin
+│   ├── user/
+│   │   ├── orderController.js       # Đặt hàng
+│   │   ├── cartController.js        # Giỏ hàng
+│   │   └── profileController.js     # Thông tin cá nhân
+│   ├── signin.js             # Đăng nhập
+│   ├── signup.js             # Đăng ký
+│   └── chatbotController.js  # Chatbot AI
+├── models/                   # Sequelize models (30 bảng)
+│   ├── Users.js              # Người dùng
+│   ├── Orders.js             # Đơn hàng
+│   ├── Food.js               # Sản phẩm
+│   ├── Category.js           # Danh mục
+│   ├── Ingredient.js         # Nguyên vật liệu
+│   ├── Warehouse.js          # Kho hàng
+│   ├── Vouchers.js           # Mã giảm giá
+│   ├── CuaHang.js            # Cửa hàng (24 điểm)
+│   └── ... (22 bảng khác)
+├── routes/
+│   ├── admin/                # Admin routes
+│   ├── user/                 # User routes
+│   ├── shared/               # Public routes
+│   └── webhooks/             # Webhook handlers (GHN, VNPay)
+├── services/
+│   ├── emailService.js           # Email notification
+│   ├── ghnService.js             # Giao Hàng Nhanh API
+│   ├── chatbotService.js         # Chatbot logic
+│   └── supabaseService.js        # File upload
+├── utils/
+│   ├── logger.js             # Logging
+│   └── realtimeHelper.js     # Socket.IO helpers
+├── public/
+│   ├── analyze.html          # CSP violation analysis
+│   ├── csp_test.html         # CSP testing page
+│   └── images/               # Static images
+├── server.js                 # Main server file
+├── socketManager.js          # Real-time Socket.IO
+├── cspMiddleware.js          # Content Security Policy
+├── securityHeaders.js        # Security headers
+└── .env                      # Environment variables
 ```
 
-### 📁 Frontend - Secure React App
-
+### **Frontend Structure** (`/frontend`)
 ```
 frontend/
-├── 📂 src/
-│   ├── 📂 components/
-│   │   ├── 📂 CSP/              # CSP Demo Components
-│   │   │   ├── 🛡️ HashNonceDemo.js  # Hash/Nonce Demo
-│   │   │   ├── 🛡️ CSPViolationMonitor.js
-│   │   │   └── 🛡️ SecurityTest.js
-│   │   └── 📂 Common/           # Reusable components
-│   ├── 📂 pages/               # Main application pages
-│   └── 📂 utils/
-│       └── 🛡️ cspUtils.js       # CSP helper functions
-├── 📂 public/
-│   ├── index.html              # CSP-enabled HTML template
-│   └── 📂 images/              # Static assets
-└── 📂 build/                   # Production build với CSP
+├── public/
+│   ├── index.html            # Main HTML
+│   ├── images/               # Product images
+│   └── video/                # Product videos
+├── src/
+│   ├── components/           # React components
+│   │   ├── Header.js         # Navigation bar
+│   │   ├── ProductList.js    # Sản phẩm
+│   │   ├── CartItem.js       # Giỏ hàng
+│   │   ├── Checkout.js       # Thanh toán
+│   │   └── AdminPanel.js     # Admin dashboard
+│   ├── pages/
+│   │   ├── Home.js           # Trang chủ
+│   │   ├── Contact.js        # Liên hệ
+│   │   ├── Login.js          # Đăng nhập
+│   │   ├── Admin.js          # Admin page
+│   │   └── OrderTracking.js  # Theo dõi đơn
+│   ├── redux/
+│   │   ├── store.js          # Redux store
+│   │   ├── cartSlice.js      # Cart state
+│   │   ├── authSlice.js      # Auth state
+│   │   └── orderSlice.js     # Order state
+│   ├── hooks/
+│   │   ├── useAuth.js        # Authentication hook
+│   │   ├── useCart.js        # Cart hook
+│   │   └── useFetch.js       # Data fetching hook
+│   ├── styles/
+│   │   ├── Home.css
+│   │   ├── Product.css
+│   │   ├── Admin.css
+│   │   └── CSP.css
+│   ├── utils/
+│   │   ├── api.js            # API endpoints
+│   │   ├── auth.js           # Auth utilities
+│   │   └── validators.js     # Form validation
+│   ├── App.js                # Main app component
+│   ├── CSPProvider.js        # CSP context provider
+│   └── index.js              # React entry point
+├── setupProxy.js             # Proxy to backend
+├── .env.production           # Production config
+└── package.json
 ```
-
-### 📁 CSP Documentation & Demo Files
-
-```
-📄 readmedemoCSP.md             # Chi tiết hướng dẫn CSP
-📄 DEBUG_GUIDE.md               # Troubleshooting CSP issues
-📄 debug-test.html              # Debug CSP configuration
-📁 images/                      # Screenshots demo CSP
-├── 1.png, 2.png, 3.png        # CSP demo screenshots
-└── csp_demo/                   # CSP test cases images
-```
-
-### 📄 Database
-
-- **SuLi_Coffee.sql** – Database SQL Server với security tables
-
-## 4. Yêu cầu hệ thống
-
-### 💻 Môi trường phát triển
-
-- **Node.js:** v16.0+ (khuyến nghị v18+)
-- **npm:** v8+ hoặc yarn v1.22+
-- **Database:** Microsoft SQL Server 2019+ hoặc PostgreSQL 13+
-- **Browser:** Chrome 80+, Firefox 75+, Safari 13+, Edge 80+
-
-### 🛡️ CSP Requirements
-
-- **Browser hỗ trợ CSP Level 2+** (tất cả modern browsers)
-- **HTTPS trong production** (required cho secure contexts)
-- **JavaScript enabled** để test CSP violations
-- **Developer Tools access** để monitor CSP reports
-
-### 🔧 Development Tools (Optional)
-
-- **VS Code** với CSP extensions
-- **Postman** để test API endpoints
-- **Browser DevTools** để debug CSP violations
-
-## 5. Hướng dẫn cài đặt
-
-### 5.1 Clone repository
-
-git clone https://github.com/thlien20904/Suli_Coffee_Web.git
-cd Suli_Coffee_Web
-
-### 5.2 Import Database
-
-1. Truy cập **Supabase** và đăng nhập vào tài khoản của bạn.
-2. Chọn **Database** từ bảng điều khiển.
-3. Tạo database mới tên: **WebAppDB** (nếu chưa có).
-4. Sử dụng công cụ **Query Editor** trong Supabase để import file:
-   22810310267_SuLICoffee_Db.sql.
-   - Mở file SQL và sao chép nội dung.
-   - Dán nội dung vào Query Editor và nhấn **Run** để thực thi.
-
-
-### 🛡️ CSP Configuration Files
-
-Hệ thống sử dụng các file cấu hình CSP tự động:
-
-- `backend/cspMiddleware.js` - CSP headers và nonce generation
-- `backend/securityHeaders.js` - Security headers stack
-- `frontend/public/index.html` - CSP meta tags cho client-side
-
-### 5.4 Cài đặt dependencies
-
-**Backend:**
-cd backend
-npm install
-**Frontend:**
-cd frontend
-npm install
-**Thư mục gốc**
-npm install
-
-### 5.5 Chạy ứng dụng
-
-#### 🚀 Khởi động Backend (CSP Server)
-
-```bash
-cd backend
-npm start
-```
-
-#### 🌐 Khởi động Frontend (React App)
-
-```bash
-cd frontend
-npm start
-```
-
-#### ⚡ Hoặc chạy đồng thời cả hai:
-
-```bash
-# Ở thư mục gốc
-npm start
-```
-
-### 🎯 Các URL truy cập:
-
-#### 📱 Main Application
-
-### Localhost
-
-- **Frontend:** [http://localhost:3000](http://localhost:3000)
-- **Backend API:** [http://localhost:5000](http://localhost:5000)
-
-### Deploy
-
-- **Frontend:** [https://suli-coffee-web.vercel.app/](https://suli-coffee-web.vercel.app/)
-- **Backend API:** [https://suli-coffee.onrender.com/](https://suli-coffee.onrender.com/)
-
-#### 🛡️ CSP Demo & Testing Pages (QUAN TRỌNG) ở deploy
-
-- **Frontend:** [https://suli-coffee-web.vercel.app/csp-dashboard](https://suli-coffee-web.vercel.app/csp-dashboard)
-- **Backend API:** [https://suli-coffee.onrender.com/csp-dashboard](https://suli-coffee.onrender.com/csp-dashboard)
-
-#### 🛡️ CSP Demo & Testing Pages (QUAN TRỌNG)
-
-- **CSP Demo Chính:** [http://localhost:5000/csp_test.html](http://localhost:5000/csp_test.html)
-- **CSP Analytics:** [http://localhost:5000/analyze.html](http://localhost:5000/analyze.html)
-- **Violation Reports:** [http://localhost:5000/report_log.html](http://localhost:5000/report_log.html)
-- **Blocked Content Demo:** [http://localhost:5000/blocked.html](http://localhost:5000/blocked.html)
-- **Debug CSP:** [http://localhost:3000/debug-test.html](http://localhost:3000/debug-test.html)
-
-#### 📊 API Endpoints
-
-- **CSP Violation Reports:** `POST http://localhost:5000/api/csp-violation-report`
-- **Security Analytics:** `GET http://localhost:5000/api/security-analytics`
-
-## 6. Tài khoản demo
-
-| Vai trò | Username | Password |
-| ------- | -------- | -------- |
-| Admin   | admin    | 1        |
-| User    | user1    | 1        |
-
-## 7. Chức năng chính
-
-### 👤 Người dùng
-
-- **Xác thực đa dạng:** Đăng ký/đăng nhập thông thường, OAuth Google
-- **Mua sắm thông minh:** Xem menu, đặt đồ uống với size và topping
-- **Giỏ hàng real-time:** Quản lý giỏ hàng với cập nhật tức thì
-- **Thanh toán đa kênh:** VNPay QR Code, COD, chuyển khoản
-- **Theo dõi đơn hàng:** Real-time updates, tích hợp Giao Hàng Nhanh
-- **Quản lý tài khoản:** Cập nhật thông tin, địa chỉ giao hàng, lịch sử đơn hàng
-- **Voucher & Khuyến mãi:** Áp dụng voucher, theo dõi ưu đãi
-- **Thông báo real-time:** Cập nhật trạng thái đơn hàng tức thì
-
-### 🧑‍💼 Quản trị viên (Admin)
-
-- **Dashboard tổng quan:** Thống kê doanh thu, đơn hàng, analytics real-time
-- **Quản lý sản phẩm:** CRUD đồ uống, size, topping, nguyên liệu
-- **Xử lý đơn hàng:** Xác nhận đơn, cập nhật trạng thái, tích hợp GHN
-- **Quản lý người dùng:** Thông tin khách hàng, lịch sử mua hàng
-- **Quản lý nhân viên:** Phân quyền, theo dõi hoạt động
-- **Hệ thống voucher:** Tạo, chỉnh sửa voucher và chương trình khuyến mãi
-- **Báo cáo chi tiết:** Doanh thu, sản phẩm bán chạy, khách hàng VIP
-- **Bảo mật nâng cao:** Content Security Policy, monitoring violations
-
-### 🚀 Tính năng nổi bật
-
-#### 💳 Hệ thống thanh toán VNPay
-
-- Thanh toán QR Code an toàn
-- Xử lý callback tự động
-- Verification chữ ký điện tử
-- Support multiple payment methods
-
-#### 🚚 Tích hợp Giao Hàng Nhanh (GHN)
-
-- Tự động tạo đơn vận chuyển
-- Theo dõi trạng thái giao hàng real-time
-- Tính phí vận chuyển tự động
-- Đồng bộ trạng thái delivery
-
-#### 🔐 OAuth Google Authentication
-
-- Đăng nhập nhanh với tài khoản Google
-- Tự động sync thông tin profile
-- Secure token management
-- CSP compliance cho OAuth flows
-
-#### ⚡ Real-time Updates
-
-- Socket.IO integration
-- Live order status updates
-- Instant notifications
-- Admin dashboard real-time
-
-#### 🛡️ Bảo mật cao cấp
-
-- Content Security Policy (CSP)
-- Clickjacking protection
-- XSS prevention
-- CSRF protection
-- Secure headers middleware
-
-#### 📱 Responsive Design
-
-- Mobile-first approach
-- Progressive Web App ready
-- Touch-friendly interface
-- Cross-browser compatibility
-
-## 8. Hình ảnh minh họa
-
-### 👤 Người dùng
-
-![Sản phẩm user ](./images/product.png)
-![chi tiết Sản phẩm user ](./images/productdetail.png)
-![Thanh toán user ](./images/checkout.jpg)
-![Quản lý đơn hàng user ](./images/profile_order.png)
-
-### 🧑‍💼 Quản trị viên (Admin)
-
-![Trang chủ admin](./images/home_admin.jpg)
-![Quản lý Sản phẩm admin ](./images/food_admin.jpg)
-![Quản lý đơn hàng admin ](./images/order_admin.jpg)
-![Quản lý Voucher admin](./images/voucher_admin.jpg)
-
-### 🛡️ **DEMO CONTENT SECURITY POLICY** - TÍNH NĂNG CHÍNH
-
-#### 🎯 **Trang Demo CSP Chính**
-
-![CSP Test Page](./images/1.png)
-_Trang test CSP chính - demo chặn inline scripts và allow nonce/hash_
-
-#### 📊 **CSP Analytics Dashboard**
-
-![CSP Violation Analytics](./images/2.png)
-_Real-time CSP violation monitoring và analytics dashboard_
-
-#### 🚨 **CSP Violation Reports**
-
-![CSP Violation Reports](./images/3.png)
-_Chi tiết báo cáo violations với IP tracking và threat analysis_
-
-#### 📈 **CSP Success Metrics**
-
-![CSP Success Dashboard](./images/csp_success.png)
-_Metrics thể hiện hiệu quả CSP: 100% block inline attacks, 0% false positives_
-
-#### 🔍 **Browser DevTools CSP Logs**
-
-![CSP Console Logs](./images/csp_console.png)
-_CSP violation logs trong Browser Console - minh chứng chặn thành công_
 
 ---
 
-### 📹 **Video Demo Links**
+## 🗄️ Cơ Sở Dữ Liệu
 
-- 🎬 **CSP Attack Demo:** [YouTube - CSP Blocking Attacks](https://youtu.be/demo-csp-attack)
-- 🎬 **Nonce vs Hash Demo:** [YouTube - CSP Techniques](https://youtu.be/demo-nonce-hash)
-- 🎬 **Full System Demo:** [YouTube - SuLi Coffee Security](https://youtu.be/demo-full-system)
-
-## 🛡️ Demo Content Security Policy (CSP) - TÍNH NĂNG CHÍNH
-
-### 🎯 Mục tiêu CSP Demo
-
-Hệ thống SuLi Coffee triển khai **Content Security Policy nâng cao** để bảo vệ khỏi XSS và Clickjacking attacks.
-
-### 📝 Test CSP Security - Hướng dẫn chi tiết
-
-#### 1️⃣ **Truy cập trang test CSP chính:**
-
-```url
-http://localhost:5000/csp_test.html
-```
-
-#### 2️⃣ **Mở Developer Tools (F12) để theo dõi:**
-
-- **Console tab:** Xem CSP violation messages
-- **Network tab:** Kiểm tra CSP headers
-- **Security tab:** Verify HTTPS và security state
-
-#### 3️⃣ **Chạy các test cases:**
-
-##### ❌ **Test 1: Inline Script Attack (PHẢI bị chặn)**
-
-```javascript
-// Console command:
-const s1 = document.createElement("script");
-s1.textContent = "console.log('❌ BLOCKED'); alert('Should NOT show!');";
-document.documentElement.appendChild(s1);
-```
-
-**Kết quả mong đợi:**
-
-- ❌ Console báo lỗi CSP: "Refused to execute inline script because it violates the following Content Security Policy directive..."
-- ❌ Alert KHÔNG hiển thị
-- ✅ Script bị chặn hoàn toàn
-
-##### ✅ **Test 2: Nonce Script (PHẢI chạy)**
-
-```javascript
-// Lấy nonce từ CSP header
-const nonce = document.querySelector('meta[name="csp-nonce"]')?.content;
-const s2 = document.createElement("script");
-s2.setAttribute("nonce", nonce);
-s2.textContent = "console.log('✅ NONCE works!'); alert('✅ NONCE Works!');";
-document.documentElement.appendChild(s2);
-```
-
-**Kết quả mong đợi:**
-
-- ✅ Console: "✅ NONCE works!"
-- ✅ Alert hiện: "✅ NONCE Works!"
-- ✅ Script chạy bình thường
-
-##### ✅ **Test 3: Hash Script (PHẢI chạy)**
-
-```javascript
-// Script với hash đã được whitelist
-const s3 = document.createElement("script");
-s3.textContent = "console.log('✅ HASH works!'); alert('✅ HASH Works!');";
-document.documentElement.appendChild(s3);
-```
-
-**Kết quả mong đợi:**
-
-- ✅ Script chạy vì hash khớp với whitelist
-- ✅ Console và Alert hiện bình thường
-
-##### ❌ **Test 4: External Malicious Resource (PHẢI bị chặn)**
-
-```javascript
-// Thử tải script từ domain không tin cậy
-const s4 = document.createElement("script");
-s4.src = "https://malicious-site.com/evil.js";
-document.head.appendChild(s4);
-```
-
-**Kết quả mong đợi:**
-
-- ❌ CSP chặn loading, Console báo lỗi
-- ❌ Script từ domain không tin cậy bị block
-
-##### 🛡️ **Test 5: Clickjacking Protection**
-
-```html
-<!-- Thử embed trang trong iframe -->
-<iframe src="http://localhost:3000" width="500" height="400"></iframe>
-```
-
-**Kết quả mong đợi:**
-
-- ❌ Iframe loading thất bại
-- ✅ Console: "Refused to display in a frame because it set 'X-Frame-Options' to 'deny'"
-
-### 📊 CSP Analytics & Monitoring
-
-#### **Real-time Violation Dashboard:**
-
-```url
-http://localhost:5000/analyze.html
-```
-
-- 📊 Theo dõi violations real-time
-- 📈 Biểu đồ thống kê attacks
-- 🚨 Alert system cho security team
-
-#### **Violation Reports:**
-
-```url
-http://localhost:5000/report_log.html
-```
-
-- 📄 Chi tiết các violation attempts
-- 🔍 IP tracking và geolocation
-- ⏰ Timestamp và pattern analysis
-
-### 🔧 CSP Configuration Details
-
-#### **Production CSP Headers:**
-
-```http
-Content-Security-Policy:
-  default-src 'self';
-  script-src 'self' 'nonce-ABC123' 'sha256-xyz123' https://accounts.google.com;
-  style-src 'self' 'unsafe-inline';
-  img-src 'self' data: https:;
-  font-src 'self' https://fonts.googleapis.com;
-  connect-src 'self' https://www.googleapis.com;
-  frame-ancestors 'none';
-  base-uri 'self';
-  object-src 'none';
-  upgrade-insecure-requests;
-  block-all-mixed-content;
-```
-
-#### **Security Headers Stack:**
-
-- `X-Frame-Options: DENY` - Clickjacking protection
-- `X-Content-Type-Options: nosniff` - MIME sniffing protection
-- `X-XSS-Protection: 1; mode=block` - XSS filter
-- `Strict-Transport-Security` - HTTPS enforcement
-- `Referrer-Policy: strict-origin-when-cross-origin`
-
-### 🔍 Kiểm tra kết quả thành công:
-
-1. **✅ 100% Inline Script Blocking:** Tất cả inline scripts không nonce/hash bị chặn
-2. **✅ Nonce System Working:** Scripts có nonce hợp lệ chạy bình thường
-3. **✅ Hash-based CSP được implement** - Static content integrity
-4. **✅ Real-time violation monitoring** - Theo dõi tấn công tức thời
-5. **✅ Clickjacking protection** - Chống iframe embedding
-6. **✅ Zero false positives** - Không làm ảnh hưởng UX
-
-**📚 Chi tiết:** Xem file `readmedemoCSP.md` để được hướng dẫn từng bước chi tiết
+### **30 Bảng PostgreSQL**
+1. **Users** - Người dùng (4 records)
+2. **Account** - Tài khoản quản lý (6 records)
+3. **AccRole** - Vai trò (3 records)
+4. **Category** - Danh mục (5 danh mục)
+5. **Food** - Sản phẩm (35 sản phẩm)
+6. **Ingredient** - Nguyên vật liệu (31 items)
+7. **Size** - Kích cỡ (3 sizes)
+8. **Topping** - Toppings (11 toppings)
+9. **CuaHang** - Cửa hàng (24 điểm)
+10. **Orders** - Đơn hàng
+11. **OrderDetails** - Chi tiết đơn hàng
+12. **OrderStatus** - Trạng thái đơn (5 trạng thái)
+13. **PaymentStatus** - Trạng thái thanh toán (4 trạng thái)
+14. **PhuongThucThanhToan** - Phương thức thanh toán (3 loại: VNPay, COD, QR)
+15. **Vouchers** - Mã giảm giá (5 vouchers)
+16. **UserVouchers** - Vouchers của user
+17. **Warehouse** - Kho hàng
+18. **GioHang** - Giỏ hàng
+19. **GioHang_Topping** - Toppings trong giỏ
+20. **TableFood** - Bàn ăn (12 bàn)
+21. **Invoice** - Hóa đơn dine-in
+22. **InvoiceDetail** - Chi tiết hóa đơn
+23. **DeliveryAddresses** - Địa chỉ giao hàng
+24. **ShippingOrders** - Đơn giao hàng (GHN)
+25. **FoodIngredient** - Recipe (nguyên vật liệu cho món)
+26. **FoodDimensions** - Kích thước đóng gói
+27. **OrderDetails_Topping** - Toppings cho đơn hàng
+28. **Notifications** - Thông báo real-time
+29. **OrderReviews** - Đánh giá sản phẩm
+30. **Staff** - Nhân viên
 
 ---
 
-## 🏆 Kết quả đạt được - Đề tài CSP Nâng Cao
+## 🔒 Bảo Mật - Content Security Policy (CSP)
 
-### ✅ **Thành công triển khai CSP toàn hệ thống:**
-
-#### 🛡️ **Security Achievements:**
-
-- **✅ 100% chặn inline script attacks** - Không còn lỗ hổng XSS
-- **✅ Nonce-based CSP hoạt động hoàn hảo** - Dynamic scripts an toàn
-- **✅ Hash-based CSP được implement** - Static content integrity
-- **✅ Real-time violation monitoring** - Theo dõi tấn công tức thời
-- **✅ Clickjacking protection** - Chống iframe embedding
-- **✅ Zero false positives** - Không làm ảnh hưởng UX
-
-#### 📈 **Technical Metrics:**
-
-- **XSS Protection:** 100% - Tất cả inline injection attempts bị chặn
-- **Browser Compatibility:** 95%+ - Hỗ trợ tất cả modern browsers
-- **Performance Impact:** <2% - Minimal overhead từ CSP processing
-- **Security Score:** A+ - Đạt grade cao nhất trên công cụ kiểm tra
-
-#### 🔧 **Implementation Highlights:**
-
-- **Complete inline JS elimination** - Refactor toàn bộ inline code
-- **Automated nonce generation** - Server-side middleware
-- **SHA-256 hash whitelisting** - Build-time integration
-- **Comprehensive logging** - Security audit trails
-- **Production-ready deployment** - Stable và scalable
-
-### 📚 **Tài liệu và Hướng dẫn:**
-
-- 📄 **CSP Implementation Guide:** `readmedemoCSP.md`
-- 🔧 **Debug Guide:** `DEBUG_GUIDE.md`
-- 📋 **Test Cases:** `debug-test.html`
-- 📊 **Analytics Dashboard:** Live at `/analyze.html`
-- 🚨 **Violation Reports:** Real-time at `/report_log.html`
-
-### 🎓 **Giá trị học thuật:**
-
-- **Practical CSP implementation** trong real-world application
-- **Modern security best practices** cho web development
-- **Production deployment experience** với security measures
-- **Comprehensive documentation** cho future reference
-- **Reusable security patterns** cho other projects
+Dự án tập trung vào **CSP Implementation** với:
+- `cspMiddleware.js` - Middleware áp dụng CSP headers
+- `securityHeaders.js` - Security headers
+- `/public/csp_test.html` - Test CSP violation
+- `/public/analyze.html` - CSP violation analysis
+- `nonce` generation cho inline scripts
+- CSP report-uri tracking
 
 ---
 
-## 📧 Liên hệ và Hỗ trợ
+## 🎯 Các Chức Năng Chính
 
-### 👥 Development Team:
+### **👤 Khách Hàng**
+- ✅ Đăng ký / Đăng nhập (Email, OAuth)
+- ✅ Xem danh sách sản phẩm (35 items)
+- ✅ Tìm kiếm & lọc theo danh mục
+- ✅ Thêm vào giỏ hàng + tùy chỉnh topping/size
+- ✅ Thanh toán Online (VNPay) hoặc COD
+- ✅ Theo dõi đơn hàng real-time
+- ✅ Quản lý profile & địa chỉ giao
+- ✅ Đánh giá sản phẩm
 
-- **📞 Lead Developer:** Điều Thúy Liên (CSP Implementation)
-- **📞 Frontend Specialist:** Phạm Đăng Khuê (React Security)
-- **📞 Backend Engineer:** Nguyễn Đức Minh (Security Middleware)
+### **🔐 Admin**
+- ✅ Dashboard (doanh thu, đơn hàng, sản phẩm hot)
+- ✅ Quản lý 35 sản phẩm
+- ✅ Quản lý danh mục
+- ✅ Quản lý 24 cửa hàng
+- ✅ Quản lý đơn hàng & trạng thái
+- ✅ Quản lý voucher (5 chương trình)
+- ✅ Quản lý kho nguyên vật liệu
+- ✅ Xem báo cáo & thống kê
 
-### 🔗 Links và Resources:
+---
 
-- **📁 GitHub Repository:** [SuLi Coffee - CSP Advanced](https://github.com/thlien20904/Suli_Coffee_Web)
-- **🎬 Demo Video:** [CSP Implementation Walkthrough](https://youtu.be/demo-csp)
-- **📚 Documentation:** [Complete CSP Guide](./readmedemoCSP.md)
-- **🌐 Live Demo frontend:** [SuLi Coffee Web](https://suli-coffee-web.vercel.app/)
-- **🌐 Live Demo backend:** [SuLi Coffee Web](https://suli-coffee.onrender.com/)
+## 📞 Hỗ Trợ
 
-### 🎯 Kết luận:
+**Các API Endpoints chính:**
+- `GET /api/products` - Danh sách sản phẩm
+- `POST /api/orders` - Tạo đơn hàng
+- `GET /api/orders/:id` - Chi tiết đơn
+- `POST /auth/login` - Đăng nhập
+- `POST /auth/signup` - Đăng ký
+- `GET /admin/dashboard` - Dashboard admin
 
-**Đề tài "Content Security Policy Nâng Cao" đã được triển khai thành công với kết quả vượt mong đợi. Hệ thống SuLi Coffee giờ đã trở thành một những ứng dụng web an toàn nhất với các biện pháp bảo mật hiện đại, phù hợp với các tiêu chuẩn bảo mật quốc tế.**
+---
+
+## 📄 License
+Dự án học tập - Môn Hệ Thống Thông Tin Tích Hợp
+
+**Repository**: https://github.com/ThuyLinh2374/Coffee_S  
+**Frontend**: https://s.vercel.app  
+**Backend**: https://coffee-s-backend.onrender.com
+
