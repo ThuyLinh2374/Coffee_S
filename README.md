@@ -2,7 +2,7 @@
 
 ## 📋 Báo Cáo Môn Học HỆ THỐNG THÔNG TIN TÍCH HỢP
 
-### 👥 Thành Viên Nhóm
+### 👥 Thành Viên
 - **22810310254** - Nguyễn Thị Hoài Sương
 
 ---
@@ -15,7 +15,6 @@
 - 👥 Quản lý khách hàng và tài khoản
 - 💳 Tích hợp Thanh toán trực tuyến (VNPay, COD, QR Code)
 - 📊 Dashboard và báo cáo
-- 🛡️ **Bảo mật Content Security Policy (CSP)** - Nội dung học tập chính
 
 Hệ thống hỗ trợ **24 điểm bán** tại các thành phố (HCM, Hà Nội, Đà Nẵng, Cần Thơ) với tổng cộng **35 sản phẩm** và **5 chương trình khuyến mãi**.
 
@@ -46,7 +45,7 @@ Hệ thống hỗ trợ **24 điểm bán** tại các thành phố (HCM, Hà N�
 
 ## 🚀 Cách Cài Đặt và Khởi Chạy
 
-### **A. CÁCH CHẠY LOCAL (Development)**
+### ** CÁCH CHẠY LOCAL (Development)**
 
 #### **1. Clone Repository**
 ```bash
@@ -60,9 +59,6 @@ cd backend
 
 # Cài dependencies
 npm install
-
-# Tạo file .env (xem phần .env variables)
-# Điền DATABASE_URL, JWT_SECRET, v.v.
 
 # Khởi động server
 npm start
@@ -107,39 +103,6 @@ GOOGLE_CLIENT_SECRET=your-google-secret
 
 ---
 
-### **B. CÁCH DEPLOY (Production)**
-
-#### **Backend - Render**
-1. Vào https://render.com
-2. Create Web Service
-3. Connect repo: `ThuyLinh2374/Coffee_S`
-4. Cấu hình:
-   - Name: `Coffee-S-backend`
-   - Build: `cd backend && npm install`
-   - Start: `cd backend && npm start`
-   - Region: Singapore
-5. Add Environment Variables (tương tự .env ở trên)
-6. Deploy
-
-**URL Backend**: https://coffee-s-backend.onrender.com
-
-#### **Frontend - Vercel**
-1. Vào https://vercel.com
-2. Import project: `ThuyLinh2374/Coffee_S`
-3. Cấu hình:
-   - Project Name: `s`
-   - Root Directory: `./frontend`
-   - Framework: Create React App
-4. Add Environment Variables:
-   ```
-   REACT_APP_API_URL=https://coffee-s-backend.onrender.com
-   REACT_APP_ENV=production
-   ```
-5. Deploy
-
-**URL Frontend**: https://s.vercel.app
-
----
 
 ## 🔐 Tài Khoản Đăng Nhập Mặc Định
 
