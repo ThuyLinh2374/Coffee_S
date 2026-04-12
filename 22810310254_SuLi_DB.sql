@@ -223,11 +223,10 @@ CREATE TABLE "Staff" (
 
 -- 20. Bảng Warehouse
 CREATE TABLE "Warehouse" (
-    "WarehouseId" SERIAL PRIMARY KEY,
-    "IngredientId" INTEGER,
-    "SoLuong" INTEGER NOT NULL DEFAULT 0,
-    "DateUpdate" DATE NOT NULL DEFAULT CURRENT_DATE,
-    FOREIGN KEY ("IngredientId") REFERENCES "Ingredient"("IngredientId")
+    "Id" SERIAL PRIMARY KEY,
+    "IngredientId" INT REFERENCES "Ingredient"("IngredientId"),
+    "SoLuong" INT,
+    "DateUpdate" TIMESTAMP
 );
 
 -- 21. Bảng UserVouchers
@@ -437,6 +436,13 @@ VALUES
     ('Bim Bim Ngô', 120, 'gói', 'https://vhkvfmbmmsolqiwrjlxp.supabase.co/storage/v1/object/public/images/nguyenlieu/bimbimngo.png', '2024-08-05'),
     ('Bim Bim Sữa Dừa', 120, 'gói', 'https://vhkvfmbmmsolqiwrjlxp.supabase.co/storage/v1/object/public/images/nguyenlieu/bimbimsuadua.png', '2024-08-05');
 
+-- Thêm dữ liệu vào Warehouse sau khi có dữ liệu Ingredient
+INSERT INTO "Warehouse" ("IngredientId", "SoLuong", "DateUpdate") VALUES
+(1, 100, '2024-05-20 10:00:00'),
+(2, 50, '2024-05-20 10:00:00'),
+(3, 200, '2024-05-20 10:00:00'),
+(4, 75, '2024-05-20 10:00:00');
+
 -- 7. Bảng Food (cập nhật ImageURL với URL Supabase)
 INSERT INTO "Food" ("FoodName", "CategoryId", "IngredientId", "Price", "Discount", "Stock", "Description", "ImageURL", "CreatedDate", "UpdatedDate", "Status")
 VALUES
@@ -575,21 +581,11 @@ VALUES
     ('Nguyen Hai Duong', '0985082004', '2004-08-05', 'billduongg@gmail.com', 'Nam', 1, 1),
     ('Nguyen Minh Hoang', '0985082005', '2004-08-06', 'staff2@gmail.com', 'Nam', NULL, 2),
     ('Nguyen Bao Han', '0985082029', '2004-08-16', 'staff1@gmail.com', 'Nam', NULL, 2),
-    ('Nguyen Thi Hoai Suong', '0985082006', '2004-08-07', 'staff3@gmail.com', 'Nam', NULL, 3),
-    ('Vu Hoang Anh', '0985082008', '2004-08-09', 'staff4@gmail.com', 'Nam', NULL, 3),
-    ('Vu Hoang Em', '0985082009', '2004-08-10', 'staff5@gmail.com', 'Nữ', NULL, 3);
+    ('Nguyen Thi Hoai Suong', '0985082006', '2004-08-07', 'staff3@gmail.com', 'Nam', NULL, 3);
 
 -- Cập nhật Gender nếu cần (script gốc có UPDATE cho 'True'/'False', nhưng INSERT đã dùng 'Nam'/'Nữ')
 -- Nếu dữ liệu có 'True'/'False', chạy:
 -- UPDATE "Staff" SET "Gender" = CASE WHEN "Gender" = 'True' THEN 'Nam' WHEN "Gender" = 'False' THEN 'Nữ' END;
-
--- 15. Bảng Warehouse (sau khi có Ingredient)
-INSERT INTO "Warehouse" ("IngredientId", "SoLuong", "DateUpdate")
-VALUES
-    (1, 100, CURRENT_DATE),
-    (2, 50, CURRENT_DATE),
-    (3, 200, CURRENT_DATE),
-    (4, 75, CURRENT_DATE);
 
 -- 16. Bảng PhuongThucThanhToan
 INSERT INTO "PhuongThucThanhToan" ("TenPhuongThuc")
@@ -719,9 +715,9 @@ INSERT INTO "DeliveryAddresses" (
     "IsDefault"
 )
 VALUES
-    (1, '123 Đường Láng', 'Hà Nội', 201, 'Đống Đa', 1482, 'Láng Hạ', '1A0706', 'Thùy Liên', '0366413924', true),
-    (1, '456 Nguyễn Trãi', 'Hà Nội', 201, 'Thanh Xuân', 1454, 'Thượng Đình', '1A1007', 'Thùy Liên', '0366413924', false),
-    (2, '789 Lê Lợi', 'TP Hồ Chí Minh', 202, 'Quận 1', 1442, 'Bến Nghé', '21211', 'Liên Nguyễn', '0987654321', true);
+    (1, '123 Đường Láng', 'Hà Nội', 201, 'Đống Đa', 1482, 'Láng Hạ', '1A0706', 'Hoài Sương', '0948445295', true),
+    (1, '456 Nguyễn Trãi', 'Hà Nội', 201, 'Thanh Xuân', 1454, 'Thượng Đình', '1A1007', 'Hoài Sương', '0948445295', false),
+    (2, '789 Lê Lợi', 'TP Hồ Chí Minh', 202, 'Quận 1', 1442, 'Bến Nghé', '21211', 'Sương', '0948445295', true);
 
 -- Các UPDATE chuẩn hóa (nếu cần, nhưng dữ liệu INSERT đã dùng 'TP Hồ Chí Minh')
 -- UPDATE "Orders" SET "Province" = 'TP Hồ Chí Minh' WHERE "Province" = 'Hồ Chí Minh';
@@ -757,18 +753,3 @@ CREATE INDEX "idx_orderreviews_orderdetailid" ON "OrderReviews"("OrderDetailId")
 ALTER TABLE "Orders" 
 ADD COLUMN "ShippingFee" DECIMAL(18, 3) DEFAULT 0 NOT NULL,
 ADD COLUMN "DiscountAmount" DECIMAL(18, 3) DEFAULT 0 NOT NULL;
-
--- Kiểm tra Users có data không
-select *from "CuaHang";
-
-SELECT * FROM "OrderStatus" WHERE "StatusName" = 'Đã hủy';
-SELECT * FROM "CuaHang" LIMIT 1;
-
-select *from "Users" 
-select *from "PaymentStatus";
-select *from "PhuongThucThanhToan";
-select *from "Orders";
-select *from "OrderDetails";
-select *from "Vouchers";
-DELETE FROM "Users"
-WHERE "Id" IN (15);
